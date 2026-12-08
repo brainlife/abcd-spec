@@ -1,0 +1,29 @@
+{
+    "pet": "testdata/pet/pet.nii.gz",
+    "pet_json": "testdata/pet/pet.json",
+    "_inputs": [
+        {
+            "_id": "6366373ff1a4a439d7fd0002",
+            "datatype_tags": [],
+            "tags": [],
+            "meta": {
+                "subject": "02",
+                "session": "baseline",
+                "task": "rest",
+                "tracer": "pib",
+                "reconstruction": "acdyn",
+                "rec": "acdyn",
+                "run": "1"
+            },
+            "datatype": "67366373ff1a4a439d7fd7f4",
+            "id": "pet",
+            "task_id": "pet",
+            "subdir": "testdata/pet",
+            "keys": [
+                "pet",
+                "pet_json"
+            ]
+        }
+    ],
+    "_tid": 2
+}

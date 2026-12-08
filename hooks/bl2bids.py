@@ -118,6 +118,15 @@ for id, input in enumerate(config["_inputs"]):
         #name+="_space-"+space
         short_name+="_space-"+space
 
+    #pet: BIDS entity order is task, trc, rec, run
+    if modality == "pet":
+        if "tracer" in input["meta"]:
+            name+="_trc-"+utils.clean(input["meta"]["tracer"])
+        if "reconstruction" in input["meta"]:
+            name+="_rec-"+utils.clean(input["meta"]["reconstruction"])
+        elif "rec" in input["meta"]:
+            name+="_rec-"+utils.clean(input["meta"]["rec"])
+
     run = None
     if "run" in input["meta"]:
         #TODO - run should be an integer and it should not be 0-padded according to Tal
@@ -136,7 +145,7 @@ for id, input in enumerate(config["_inputs"]):
         proc = utils.clean(input["meta"]["proc"])
         name+="_proc-"+proc
 
-    if "rec" in input["meta"]:
+    if "rec" in input["meta"] and modality != "pet": #pet handles rec above (before run)
         rec = utils.clean(input["meta"]["rec"])
         name+="_rec-"+rec
 
@@ -169,6 +178,17 @@ for id, input in enumerate(config["_inputs"]):
         src=os.path.join(input_dir, 't2.nii.gz')
         utils.link(src, dest+"_T2w.nii.gz")
         utils.outputSidecar(dest+"_T2w.json", input)
+
+    elif input["datatype"] == utils.PET:
+        src=os.path.join(input_dir, 'pet.nii.gz')
+        utils.link(src, dest+"_pet.nii.gz")
+        #pet.json is already a BIDS PET sidecar; copy as-is (do not replace with meta)
+        utils.copyJSON(os.path.join(input_dir, 'pet.json'), dest+"_pet.json")
+        #blood files are optional
+        for ext in ['tsv', 'json']:
+            src=os.path.join(input_dir, 'blood.'+ext)
+            if os.path.exists(src):
+                utils.link(src, dest+"_recording-manual_blood."+ext)
 
     elif input["datatype"] == utils.DWI:
         print("--> Modality: dwi")
