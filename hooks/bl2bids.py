@@ -447,6 +447,10 @@ for id, input in enumerate(config["_inputs"]):
 
     else:
         #others are considered derivatives and the entire files/dirs will be copied over
+        if input["datatype"] == utils.FREESURFER and subject:
+            #FreeSurfer subjects dir: fMRIPrep, sMRIPrep and PETPrep look for
+            #<subjects_dir>/sub-<label> only, so no session/run/etc. in the name
+            dest = path+"/sub-"+subject
         for key in input["keys"]:
             print("..", key)
             base = os.path.basename(config[key])
