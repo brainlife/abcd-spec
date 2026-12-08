@@ -212,3 +212,44 @@ def test_datatype_version_must_be_a_string(manifest, section):
     errors, _ = blapp.validate(manifest)
     assert any(e.startswith(f"{section}/0/datatype_version:") and "is not of type 'string'" in e
                for e in errors), errors
+
+
+BIDS = {"upstream": "https://github.com/nipreps/mriqc", "image": "nipreps/mriqc:26.1.1",
+        "version": "26.1.1", "analysis_level": "participant"}
+
+
+def test_bids_app_with_its_bids_block_is_valid(manifest):
+    manifest["kind"] = "bids-app"
+    manifest["bids"] = dict(BIDS)
+    errors, _ = blapp.validate(manifest)
+    assert errors == []
+
+
+def test_bids_app_needs_the_bids_block(manifest):
+    manifest["kind"] = "bids-app"
+    manifest.pop("bids", None)
+    errors, _ = blapp.validate(manifest)
+    assert any("'bids' is a required property" in e for e in errors), errors
+
+
+def test_native_app_needs_no_bids_block(manifest):
+    assert manifest["kind"] == "native" and "bids" not in manifest
+    errors, _ = blapp.validate(manifest)
+    assert errors == []
+
+
+@pytest.mark.parametrize("field", ["upstream", "image", "version", "analysis_level"])
+def test_bids_block_fields_are_required(manifest, field):
+    manifest["kind"] = "bids-app"
+    manifest["bids"] = {k: v for k, v in BIDS.items() if k != field}
+    errors, _ = blapp.validate(manifest)
+    assert any(e.startswith("bids:") and f"'{field}' is a required property" in e for e in errors), errors
+
+
+@pytest.mark.parametrize("change", [{"analysis_level": "group"}, {"upstream": "github.com/nipreps/mriqc"},
+                                    {"tag": "latest"}])
+def test_bids_block_rejects_group_level_bad_urls_and_unknown_fields(manifest, change):
+    manifest["kind"] = "bids-app"
+    manifest["bids"] = {**BIDS, **change}
+    errors, _ = blapp.validate(manifest)
+    assert any(e.startswith(("bids:", "bids/")) for e in errors), errors

@@ -154,6 +154,12 @@ outputs) so that a BIDS App could be registered from its container plus a manife
 hand-written wrapper. The execution side (staging, `bl2bids`, mapping derivatives back) is a later
 phase; v2 only fixes the contract and documents it with one worked example.
 
+A `bids-app` manifest must have the `bids` block (2026-12-08, from the BIDSApps proposal in
+brainlife/bids-to-brainlife): `upstream` (the BIDS App's https source repository), `image` (the
+published container, run unchanged), `version` (the upstream release) and `analysis_level`
+(`participant` only; group-level BIDS Apps come later as separate Apps). A `native` App may leave
+it out.
+
 ## Source of truth: who owns which field (Claude's call)
 
 - **Manifest-owned:** `summary` (→ `desc`), `description`, `tags`, `doi`, and the descriptive

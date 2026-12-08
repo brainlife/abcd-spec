@@ -6,6 +6,8 @@
   "type": "object",
   "required": ["spec", "name", "version", "summary", "kind", "inputs", "outputs", "parameters", "runtime"],
   "additionalProperties": false,
+  "if": {"properties": {"kind": {"const": "bids-app"}}, "required": ["kind"]},
+  "then": {"required": ["bids"]},
   "$defs": {
     "text": {"type": "string", "minLength": 1},
     "structural": {"type": "string", "minLength": 1, "not": {"const": "unknown"}},
@@ -140,6 +142,17 @@
     "examples": {"type": "array", "items": {"type": "string"}},
     "maintainers": {"type": "array", "items": {"type": "string"}},
     "deprecated_by": {"type": "string"},
-    "bids": {"type": "object", "description": "Reserved for kind 'bids-app': analysis levels, BIDS inputs and derivatives mapping. Not yet specified."}
+    "bids": {
+      "type": "object",
+      "description": "Required when kind is 'bids-app': the published BIDS App this App runs unchanged.",
+      "required": ["upstream", "image", "version", "analysis_level"],
+      "additionalProperties": false,
+      "properties": {
+        "upstream": {"type": "string", "pattern": "^https://", "description": "the BIDS App's source repository"},
+        "image": {"$ref": "#/$defs/text", "description": "the published container, image:tag, run unchanged"},
+        "version": {"$ref": "#/$defs/text", "description": "the BIDS App's release, as upstream names it"},
+        "analysis_level": {"enum": ["participant"], "description": "participant level only for now; group-level BIDS Apps come later as separate Apps"}
+      }
+    }
   }
 }
