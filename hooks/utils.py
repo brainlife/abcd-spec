@@ -22,9 +22,11 @@ EEG_EEGLAB = "60007410aacf9e4edda691d4"
 EEG_EDF = "600074f6aacf9e7acda691d7"
 EEG_BRAINVISION = "6000753eaacf9e6591a691d9"
 EEG_BDF = "60007567aacf9e1615a691dd"
+PET = "67366373ff1a4a439d7fd7f4"
+FREESURFER = "58cb22c8e13a50849b25882e"
 
 #derivatives datatype > directory mapping
-DERIVATIVES_DIRNAMES = { "58cb22c8e13a50849b25882e": "freesurfer" }
+DERIVATIVES_DIRNAMES = { FREESURFER: "freesurfer" }
 
 def getModality(input):
     if input["datatype"] == ANAT_T1W:
@@ -51,6 +53,8 @@ def getModality(input):
         return "eeg"
     if input["datatype"] == EEG_BDF:
         return "eeg"
+    if input["datatype"] == PET:
+        return "pet"
     return "derivatives"
 
 def correctPE(input, nii_img, nii_key=None):
