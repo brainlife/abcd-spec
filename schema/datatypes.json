@@ -136,6 +136,10 @@
   "name": "neuro/dp/optimal"
  },
  {
+  "id": "6b187a7e0931a8a24229df5b",
+  "name": "neuro/dseg"
+ },
+ {
   "id": "5f6957e2cfa3659a64c96606",
   "name": "neuro/dsistudio/fib"
  },
@@ -374,6 +378,10 @@
  {
   "id": "67366373ff1a4a439d7fd7f4",
   "name": "neuro/pet"
+ },
+ {
+  "id": "6b187a7e0931a8a24229df5f",
+  "name": "neuro/pet/tacs"
  },
  {
   "id": "673667d6ff1a4a439d7fe2d0",
