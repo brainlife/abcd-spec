@@ -12,5 +12,3 @@ bids
         ├── sub-01_task-audiovisual_events.tsv
         ├── sub-01_task-audiovisual_meg.fif
         └── sub-01_task-audiovisual_meg.json
-
-2 directories, 11 files

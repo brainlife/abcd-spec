@@ -1,7 +1,7 @@
 hooks/_smon.out
 **/barn
 test/bl2bids/inputs/*/bids
-test/bl2bids/inputs/*/expected
+test/bl2bids/inputs/*/log
 test/bl2bids/inputs/*/output
 release.sh
 __pycache__/

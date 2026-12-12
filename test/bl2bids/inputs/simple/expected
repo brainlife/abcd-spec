@@ -35,5 +35,3 @@ bids
     └── anat
         ├── sub-sub11061_T1w.json
         └── sub-sub11061_T1w.nii.gz
-
-10 directories, 26 files
