@@ -1,0 +1,17 @@
+bids
+├── dataset_description.json
+└── sub-9002
+    └── ses-1
+        └── dwi
+            ├── sub-9002_ses-1_acq-AP_dwi.bval
+            ├── sub-9002_ses-1_acq-AP_dwi.bvec
+            ├── sub-9002_ses-1_acq-AP_dwi.json
+            ├── sub-9002_ses-1_acq-AP_dwi.nii.gz
+            ├── sub-9002_ses-1_acq-AP_sbref.json
+            ├── sub-9002_ses-1_acq-AP_sbref.nii.gz
+            ├── sub-9002_ses-1_acq-PA_dwi.bval
+            ├── sub-9002_ses-1_acq-PA_dwi.bvec
+            ├── sub-9002_ses-1_acq-PA_dwi.json
+            ├── sub-9002_ses-1_acq-PA_dwi.nii.gz
+            ├── sub-9002_ses-1_acq-PA_sbref.json
+            └── sub-9002_ses-1_acq-PA_sbref.nii.gz

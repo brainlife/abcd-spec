@@ -232,18 +232,18 @@ def copyJSON(src, dest, override=None):
     except FileExistsError:
         print(dest,"already exist")
 
+def symlink_target(src, dest):
+    #relative path from the folder of dest to src, so the bids folder keeps working wherever the job
+    #folder is mounted. src may be relative to the job folder or absolute (bl2bids resolves input paths)
+    return os.path.relpath(os.path.abspath(src), os.path.abspath(os.path.dirname(dest)))
+
 def link(src, dest):
     try:
         if os.path.exists(src):
             if os.path.isdir(src):
-
-                recover = ""
-                depth = len(dest.split("/"))
-                for i in range(1, depth):
-                    recover += "../"
-
-                print("it's directory.. sym-linking (existing)", recover+src, "to (new symlink)", dest)
-                os.symlink(recover+src, dest, True)
+                target = symlink_target(src, dest)
+                print("it's directory.. sym-linking (existing)", target, "to (new symlink)", dest)
+                os.symlink(target, dest, True)
             else:
                 print("hard-linking (existing)", src, "to (new link)", dest)
                 try:
@@ -265,12 +265,9 @@ def clean(v):
 def copytree(src, dest):
     #link(src, dest)
     os.makedirs(dest)
-    recover = "../"
-    depth = len(dest.split("/"))
-    for i in range(1, depth):
-        recover += "../"
     for fname in os.listdir(src):
-        os.symlink(os.path.join(recover+src, fname), os.path.join(dest, fname))
+        link_path = os.path.join(dest, fname)
+        os.symlink(symlink_target(os.path.join(src, fname), link_path), link_path)
 
 def copyfile_ctf(src, dest):
     """Copy and rename CTF files to a new location.

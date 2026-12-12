@@ -193,68 +193,43 @@ for id, input in enumerate(config["_inputs"]):
     elif input["datatype"] == utils.DWI:
         print("--> Modality: dwi")
 
-        # Build correct DWI path including session if available
-        if session:
-            bids_dwi_dir = f"bids/sub-{subject}/ses-{session}/dwi"
-        else:
-            bids_dwi_dir = f"bids/sub-{subject}/dwi"
-        os.makedirs(bids_dwi_dir, exist_ok=True)
-
-
-        # Find all DWI directories that might exist under input_dir
+        #an input may hold more than one DWI series, each in its own folder with dwi.nii.gz
         dwi_dirs = []
         for root, dirs, files in os.walk(input_dir):
             if any(fname.startswith("dwi") and fname.endswith(".nii.gz") for fname in files):
                 dwi_dirs.append(root)
-
+        dwi_dirs.sort()
         print(f"--> Number of inputs for dwi found: {len(dwi_dirs)}")
 
-        run_counter = 1
-        for dwi_dir in sorted(dwi_dirs):
-            dwi_dir_upper = dwi_dir.upper()
+        for run_counter, dwi_dir in enumerate(dwi_dirs, start=1):
+            #one series is named like any other input (sub, ses, acq, run from meta). With several,
+            #each gets a label: its phase-encoding direction when the series' own folder (relative to
+            #the input, never the whole path) has AP, PA, LR or RL as a word, otherwise run-<n>
+            label = ""
+            if len(dwi_dirs) > 1:
+                words = re.split(r'[^A-Z0-9]+', os.path.relpath(dwi_dir, input_dir).upper())
+                direction = next((d for d in ("AP", "PA", "LR", "RL") if d in words), None)
+                label = "_acq-"+direction if direction else "_run-%d" % run_counter
+            dest_base = dest+label
 
-            # detect acquisition from folder name
-            if "AP" in dwi_dir_upper:
-                acq_label = "_acq-AP"
-            elif "PA" in dwi_dir_upper:
-                acq_label = "_acq-PA"
-            elif "LR" in dwi_dir_upper:
-                acq_label = "_acq-LR"
-            elif "RL" in dwi_dir_upper:
-                acq_label = "_acq-RL"
-            else:
-                acq_label = f"_run-{run_counter}"
-
-            dest_base = f"{bids_dwi_dir}/sub-{subject}{acq_label}_dwi"
-
-            # gather sources
-            nii = os.path.join(dwi_dir, "dwi.nii.gz")
-            bval = os.path.join(dwi_dir, "dwi.bvals")
-            bvec = os.path.join(dwi_dir, "dwi.bvecs")
-            json_file = os.path.join(dwi_dir, "dwi.json")
-            sbref = os.path.join(dwi_dir, "sbref.nii.gz")
-            sbref_json = os.path.join(dwi_dir, "sbref.json")
-
-            # link or copy (fallback handled inside utils.link)
-            for src, ext in [
-                (nii, ".nii.gz"),
-                (bval, ".bval"),
-                (bvec, ".bvec"),
-                (json_file, ".json"),
-                (sbref, "_sbref.nii.gz"),
-                (sbref_json, "_sbref.json"),
+            for src, suffix in [
+                ("dwi.nii.gz", "_dwi.nii.gz"),
+                ("dwi.bvals", "_dwi.bval"),
+                ("dwi.bvecs", "_dwi.bvec"),
+                ("dwi.json", "_dwi.json"),
+                ("sbref.nii.gz", "_sbref.nii.gz"),
+                ("sbref.json", "_sbref.json"),
             ]:
+                src = os.path.join(dwi_dir, src)
                 if os.path.exists(src):
-                    utils.link(src, dest_base + ext)
+                    utils.link(src, dest_base+suffix)
                 else:
                     print(src, "not found")
 
-            utils.outputSidecar(dest_base + ".json", input)
+            utils.outputSidecar(dest_base+"_dwi.json", input)
 
             dest_under_sub = "/".join(dest_base.split("/")[2:])
-            intended_paths.append(dest_under_sub + ".nii.gz")
-
-            run_counter += 1
+            intended_paths.append(dest_under_sub+"_dwi.nii.gz")
 
     elif input["datatype"] == utils.FUNC_TASK:
         src=os.path.join(input_dir, 'bold.nii.gz')
