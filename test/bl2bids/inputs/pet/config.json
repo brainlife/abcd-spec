@@ -1,0 +1,28 @@
+{
+    "pet": "testdata/pet/pet.nii.gz",
+    "pet_json": "testdata/pet/pet.json",
+    "blood": "testdata/pet/blood.tsv",
+    "blood_json": "testdata/pet/blood.json",
+    "_inputs": [
+        {
+            "_id": "6366373ff1a4a439d7fd0001",
+            "datatype_tags": [],
+            "tags": [],
+            "meta": {
+                "subject": "01",
+                "tracer": "fdg"
+            },
+            "datatype": "67366373ff1a4a439d7fd7f4",
+            "id": "pet",
+            "task_id": "pet",
+            "subdir": "testdata/pet",
+            "keys": [
+                "pet",
+                "pet_json",
+                "blood",
+                "blood_json"
+            ]
+        }
+    ],
+    "_tid": 1
+}

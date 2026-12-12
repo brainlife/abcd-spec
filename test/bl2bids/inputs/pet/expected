@@ -1,0 +1,10 @@
+bids
+├── dataset_description.json
+└── sub-01
+    └── pet
+        ├── sub-01_trc-fdg_pet.json
+        ├── sub-01_trc-fdg_pet.nii.gz
+        ├── sub-01_trc-fdg_recording-manual_blood.json
+        └── sub-01_trc-fdg_recording-manual_blood.tsv
+
+3 directories, 5 files

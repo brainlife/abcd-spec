@@ -136,6 +136,10 @@
   "name": "neuro/dp/optimal"
  },
  {
+  "id": "6b187a7e0931a8a24229df5b",
+  "name": "neuro/dseg"
+ },
+ {
   "id": "5f6957e2cfa3659a64c96606",
   "name": "neuro/dsistudio/fib"
  },
@@ -376,6 +380,10 @@
   "name": "neuro/pet"
  },
  {
+  "id": "6b187a7e0931a8a24229df5f",
+  "name": "neuro/pet/tacs"
+ },
+ {
   "id": "673667d6ff1a4a439d7fe2d0",
   "name": "neuro/phase-quality"
  },
@@ -450,6 +458,10 @@
  {
   "id": "6174c1ba4fd85c74b153fddd",
   "name": "neuro/surface/gradient"
+ },
+ {
+  "id": "6b18bb5e0931a8a2422e71a9",
+  "name": "neuro/surface/mesh"
  },
  {
   "id": "5f78b255268f764bdd29b254",
