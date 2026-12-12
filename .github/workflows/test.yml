@@ -11,3 +11,8 @@ jobs:
       - run: pip install jsonschema pytest
       - run: pytest -q tests
       - run: python tools/blapp.py validate examples/freesurfer-7.3.2.brainlife.app.json --registry tests/fixtures/freesurfer-7.3.2.registry.json
+      - name: bl2bids test cases (test/bl2bids)
+        run: |
+          sudo apt-get install -y -qq tree jq
+          pip install nibabel
+          BL2BIDS="python3 ../../../../hooks/bl2bids.py" test/bl2bids/run.sh

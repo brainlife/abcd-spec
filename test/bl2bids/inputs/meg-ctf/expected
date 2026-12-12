@@ -17,5 +17,3 @@ bids
         │   ├── sub-0001_task-AEF_run-02_meg.newds -> ../../../../testdata/meg-ctf/meg.ds/sub-0001_task-AEF_run-02_meg.newds
         │   └── sub-0001_task-AEF_run-02_meg.res4 -> ../../../../testdata/meg-ctf/meg.ds/sub-0001_task-AEF_run-02_meg.res4
         └── sub-0001_task-AEF_run-02_meg.json
-
-3 directories, 15 files

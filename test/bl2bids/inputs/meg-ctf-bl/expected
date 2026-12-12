@@ -1,0 +1,19 @@
+bids
+├── dataset_description.json
+└── sub-0001
+    └── meg
+        ├── sub-0001_task-AEF_run-02_channels.tsv
+        ├── sub-0001_task-AEF_run-02_meg.ds
+        │   ├── BadChannels -> ../../../../testdata/meg-ctf/meg.ds/BadChannels
+        │   ├── ChannelGroupSet.cfg -> ../../../../testdata/meg-ctf/meg.ds/ChannelGroupSet.cfg
+        │   ├── ClassFile.cls -> ../../../../testdata/meg-ctf/meg.ds/ClassFile.cls
+        │   ├── MarkerFile.mrk -> ../../../../testdata/meg-ctf/meg.ds/MarkerFile.mrk
+        │   ├── sub-0001_task-AEF_run-02_meg.acq -> ../../../../testdata/meg-ctf/meg.ds/meg.acq
+        │   ├── sub-0001_task-AEF_run-02_meg.eeg -> ../../../../testdata/meg-ctf/meg.ds/meg.eeg
+        │   ├── sub-0001_task-AEF_run-02_meg.hc -> ../../../../testdata/meg-ctf/meg.ds/meg.hc
+        │   ├── sub-0001_task-AEF_run-02_meg.hist -> ../../../../testdata/meg-ctf/meg.ds/meg.hist
+        │   ├── sub-0001_task-AEF_run-02_meg.infods -> ../../../../testdata/meg-ctf/meg.ds/meg.infods
+        │   ├── sub-0001_task-AEF_run-02_meg.meg4 -> ../../../../testdata/meg-ctf/meg.ds/meg.meg4
+        │   ├── sub-0001_task-AEF_run-02_meg.newds -> ../../../../testdata/meg-ctf/meg.ds/meg.newds
+        │   └── sub-0001_task-AEF_run-02_meg.res4 -> ../../../../testdata/meg-ctf/meg.ds/meg.res4
+        └── sub-0001_task-AEF_run-02_meg.json

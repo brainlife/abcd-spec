@@ -4,5 +4,3 @@ bids
     ├── freesurfer
     │   └── sub-11061 -> ../../../testdata/freesurfer/output
     └── freesurfer.json
-
-4 directories, 2 files

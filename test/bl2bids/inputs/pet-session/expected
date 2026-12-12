@@ -5,5 +5,3 @@ bids
         └── pet
             ├── sub-02_ses-baseline_task-rest_trc-pib_rec-acdyn_run-1_pet.json
             └── sub-02_ses-baseline_task-rest_trc-pib_rec-acdyn_run-1_pet.nii.gz
-
-4 directories, 3 files

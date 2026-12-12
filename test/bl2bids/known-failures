@@ -1,0 +1,3 @@
+meg-ctf     folder inputs get broken links (https://github.com/brainlife/abcd-spec/issues/55)
+meg-ctf-bl  folder inputs get broken links (https://github.com/brainlife/abcd-spec/issues/55)
+simple      DWI file names: session missing, direction guessed from the path, _dwi_sbref (https://github.com/brainlife/abcd-spec/issues/55)
