@@ -215,6 +215,12 @@ for id, input in enumerate(config["_inputs"]):
             sbref = os.path.join(dwi_dir, "sbref.nii.gz")
             sbref_json = os.path.join(dwi_dir, "sbref.json")
 
+            # Check before linking: if the target NIfTI already exists (a
+            # second brainlife input mapped to the same BIDS slot), skip
+            # outputSidecar — otherwise it overwrites the first input's JSON
+            # (and its PhaseEncodingDirection) with this input's metadata.
+            _nii_existed_before = os.path.exists(dest_base + ".nii.gz")
+
             # link or copy (fallback handled inside utils.link)
             for src, ext in [
                 (nii, ".nii.gz"),
@@ -229,7 +235,10 @@ for id, input in enumerate(config["_inputs"]):
                 else:
                     print(src, "not found")
 
-            utils.outputSidecar(dest_base + ".json", input)
+            if not _nii_existed_before:
+                utils.outputSidecar(dest_base + ".json", input)
+            else:
+                print(f"  Skipping JSON sidecar for {dest_base}.nii.gz (already existed; rescue block will handle this input)")
 
             dest_under_sub = "/".join(dest_base.split("/")[2:])
             intended_paths.append(dest_under_sub + ".nii.gz")
