@@ -215,6 +215,29 @@ def outputSidecar(path, input):
 
         json.dump(input["meta"], outfile)
 
+#fmap images that BIDS requires a sidecar for (magnitude images don't need one)
+FMAP_SIDECAR_KEYS = ["phasediff", "phase1", "phase2", "fieldmap", "epi1", "epi2"]
+
+#brainlife meta fields that are entities or brainlife bookkeeping, not BIDS sidecar fields
+NOT_SIDECAR_FIELDS = ["subject", "session", "run", "task", "acq", "acquisition", "datatype", "IntendedFor"]
+
+def fmapSidecar(input, nii_key):
+    """Sidecar for a fieldmap image whose dataset has no <nii_key>.json, built from the input's meta.
+
+    Fields set for this image (meta[nii_key], e.g. {"EchoTime": ...}) take precedence over the
+    dataset-level ones. phase1/phase2 get EchoTime from EchoTime1/EchoTime2 when no per-image
+    EchoTime is given. IntendedFor is added by the caller."""
+    sidecar = {k: v for k, v in input["meta"].items()
+               if k not in NOT_SIDECAR_FIELDS and not isinstance(v, dict)}
+    own = input["meta"].get(nii_key)
+    if isinstance(own, dict):
+        sidecar.update(own)
+    else:
+        echo = {"phase1": "EchoTime1", "phase2": "EchoTime2"}.get(nii_key)
+        if echo and echo in input["meta"]:
+            sidecar["EchoTime"] = input["meta"][echo]
+    return sidecar
+
 def copyJSON(src, dest, override=None):
     try:
         if os.path.exists(src):

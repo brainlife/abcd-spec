@@ -1,0 +1,11 @@
+bids
+├── dataset_description.json
+└── sub-test002
+    ├── fmap
+    │   ├── sub-test002_magnitude1.nii.gz
+    │   ├── sub-test002_magnitude2.nii.gz
+    │   ├── sub-test002_phasediff.json
+    │   └── sub-test002_phasediff.nii.gz
+    └── func
+        ├── sub-test002_task-rest_bold.json
+        └── sub-test002_task-rest_bold.nii.gz

@@ -1,0 +1,23 @@
+{
+  "fmri": "testdata/func/bold.nii.gz",
+  "phasediff": "testdata/fmap/phasediff.nii.gz",
+  "phasediff_json": "testdata/fmap/phasediff.json",
+  "magnitude1": "testdata/fmap/magnitude1.nii.gz",
+  "magnitude2": "testdata/fmap/magnitude2.nii.gz",
+  "_inputs": [
+    {
+      "id": "fmri",
+      "datatype": "59b685a08e5d38b0b331ddc5",
+      "keys": ["fmri"],
+      "meta": {"subject": "test002", "task": "rest", "RepetitionTime": 2.0, "PhaseEncodingDirection": "j-"}
+    },
+    {
+      "id": "fmap",
+      "datatype": "5c390505f9109beac42b00df",
+      "keys": ["phasediff", "phasediff_json", "magnitude1", "magnitude2"],
+      "meta": {"subject": "test002", "EchoTime1": 0.00492, "EchoTime2": 0.00738,
+               "PhaseEncodingDirection": "j-", "Manufacturer": "Siemens",
+               "nifti_headers": {"dim": [3, 64, 64, 32]}}
+    }
+  ]
+}
