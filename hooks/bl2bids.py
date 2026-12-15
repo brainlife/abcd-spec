@@ -440,19 +440,33 @@ for input in config["_inputs"]:
         dest=fmap_dest #does not work with multi input!
         input_dir=fmap_dir #does not work with multi input!
 
-        for key in input["keys"]:
-            if key.endswith("_json"):
-                nii_key = key[:-5] #remove suffix "_json"
-                src=os.path.join(input_dir, nii_key+".json")
-                f_json = dest+"_"+nii_key+".json"
-                nii_img=os.path.join(input_dir, nii_key+".nii.gz")
-                if nii_key.endswith("epi1") or nii_key.endswith("epi2"):
-                    if os.path.exists(nii_img):
-                        direction = utils.determineDir(input, nii_img, nii_key=nii_key)
-                        f_json = dest + "_dir-" + direction + "_epi.json"
-                utils.copyJSON(src, f_json, override={"IntendedFor": intended_paths})
-                #fix PhaseEncodingDirection
+        #every image with a _json key, plus images BIDS needs a sidecar for even without one
+        nii_keys = [key[:-5] for key in input["keys"] if key.endswith("_json")] #remove suffix "_json"
+        nii_keys += [key for key in input["keys"] if key in utils.FMAP_SIDECAR_KEYS and key not in nii_keys]
+        for nii_key in nii_keys:
+            src=os.path.join(input_dir, nii_key+".json")
+            f_json = dest+"_"+nii_key+".json"
+            nii_img=os.path.join(input_dir, nii_key+".nii.gz")
+            if not os.path.exists(src) and not os.path.exists(nii_img):
+                continue #this fieldmap image isn't in the dataset
+            if nii_key.endswith("epi1") or nii_key.endswith("epi2"):
                 if os.path.exists(nii_img):
+                    direction = utils.determineDir(input, nii_img, nii_key=nii_key)
+                    f_json = dest + "_dir-" + direction + "_epi.json"
+            if os.path.exists(src):
+                utils.copyJSON(src, f_json, override={"IntendedFor": intended_paths})
+            else:
+                #no .json in the dataset (EchoTime1/2 etc. are in its metadata): write it from meta
+                sidecar = utils.fmapSidecar(input, nii_key)
+                sidecar["IntendedFor"] = intended_paths
+                print("no", src, "- writing", f_json, "from meta")
+                with open(f_json, "w") as outfile:
+                    json.dump(sidecar, outfile)
+            #fix PhaseEncodingDirection (when it is known; phasediff/fieldmap don't need it)
+            if os.path.exists(nii_img) and os.path.exists(f_json):
+                with open(f_json) as f:
+                    has_pe = "PhaseEncodingDirection" in json.load(f)
+                if has_pe or "PhaseEncodingDirection" in input["meta"]:
                     print(nii_key)
                     updated_pe = utils.correctPE(input, nii_img, nii_key)
                     utils.copyJSON(f_json, f_json, override={"PhaseEncodingDirection": updated_pe})
