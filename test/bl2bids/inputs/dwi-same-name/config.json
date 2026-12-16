@@ -1,0 +1,32 @@
+{
+    "dwi_ap": "testdata/ap/dwi.nii.gz",
+    "bvals_ap": "testdata/ap/dwi.bvals",
+    "bvecs_ap": "testdata/ap/dwi.bvecs",
+    "dwi_pa": "testdata/pa/dwi.nii.gz",
+    "bvals_pa": "testdata/pa/dwi.bvals",
+    "bvecs_pa": "testdata/pa/dwi.bvecs",
+    "_app": null,
+    "_tid": 14,
+    "_inputs": [
+        {
+            "id": "dwi_ap",
+            "datatype": "58c33c5fe13a50849b25879b",
+            "meta": {"subject": "test004", "session": "1", "PhaseEncodingDirection": "j-", "TotalReadoutTime": 0.0959097},
+            "tags": [],
+            "datatype_tags": [],
+            "subdir": "testdata/ap",
+            "task_id": "simple",
+            "keys": ["dwi_ap", "bvals_ap", "bvecs_ap"]
+        },
+        {
+            "id": "dwi_pa",
+            "datatype": "58c33c5fe13a50849b25879b",
+            "meta": {"subject": "test004", "session": "1", "PhaseEncodingDirection": "j", "TotalReadoutTime": 0.0959097},
+            "tags": [],
+            "datatype_tags": [],
+            "subdir": "testdata/pa",
+            "task_id": "simple",
+            "keys": ["dwi_pa", "bvals_pa", "bvecs_pa"]
+        }
+    ]
+}

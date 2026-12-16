@@ -212,6 +212,10 @@ for id, input in enumerate(config["_inputs"]):
                 label = "_acq-"+direction if direction else "_run-%d" % run_counter
             dest_base = dest+label
 
+            #a second input mapped to the same BIDS name links nothing (the files already exist);
+            #writing its sidecar would replace the first input's, PhaseEncodingDirection included
+            nii_existed = os.path.lexists(dest_base+"_dwi.nii.gz")
+
             for src, suffix in [
                 ("dwi.nii.gz", "_dwi.nii.gz"),
                 ("dwi.bvals", "_dwi.bval"),
@@ -226,7 +230,10 @@ for id, input in enumerate(config["_inputs"]):
                 else:
                     print(src, "not found")
 
-            utils.outputSidecar(dest_base+"_dwi.json", input)
+            if nii_existed:
+                print(dest_base+"_dwi.nii.gz already exists; keeping its sidecar")
+            else:
+                utils.outputSidecar(dest_base+"_dwi.json", input)
 
             dest_under_sub = "/".join(dest_base.split("/")[2:])
             intended_paths.append(dest_under_sub+"_dwi.nii.gz")
