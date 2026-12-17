@@ -1,0 +1,9 @@
+bids
+├── dataset_description.json
+└── sub-test004
+    └── ses-1
+        └── dwi
+            ├── sub-test004_ses-1_dwi.bval
+            ├── sub-test004_ses-1_dwi.bvec
+            ├── sub-test004_ses-1_dwi.json
+            └── sub-test004_ses-1_dwi.nii.gz

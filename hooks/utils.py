@@ -197,13 +197,9 @@ def outputSidecar(path, input):
                     updated_pe = correctPE(input, path)
                     input["meta"]["PhaseEncodingDirection"] = updated_pe
 
-        #adjust subject field in sidecar (one dataset has a redundant prefix sub-)
-        #subject = input["meta"]["subject"]
-        #input["meta"]["subject"] = re.sub('sub-', '', subject)
-        
-        #clean subject field in sidecar
+        #subject field in sidecar: same label as in the BIDS path (no sub- prefix)
         subject = input["meta"]["subject"]
-        input["meta"]["subject"] = clean(subject)
+        input["meta"]["subject"] = label(subject, "sub")
         
         #fix acquisition in sidecar
         if "acquisition" in input["meta"]:
@@ -284,6 +280,14 @@ def link(src, dest):
 
 def clean(v):
     return re.sub(r'[^a-zA-Z0-9]+', '', v)
+
+def label(v, prefix):
+    #BIDS label for an entity whose value may already carry its prefix:
+    #label("sub-01", "sub") and label("01", "sub") both give "01" (not "sub01")
+    v = str(v)
+    if v.lower().startswith(prefix+"-"):
+        v = v[len(prefix)+1:]
+    return clean(v)
 
 def copytree(src, dest):
     #link(src, dest)

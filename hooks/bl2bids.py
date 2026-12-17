@@ -60,14 +60,14 @@ for id, input in enumerate(config["_inputs"]):
 
     subject = None
     if "subject" in input["meta"]:
-        subject = utils.clean(input["meta"]["subject"])
+        subject = utils.label(input["meta"]["subject"], "sub")
         if modality != "derivatives":
             path+="/sub-"+subject
         name="sub-"+subject
 
     session = None
     if "session" in input["meta"]:
-        session = utils.clean(input["meta"]["session"])
+        session = utils.label(input["meta"]["session"], "ses")
         if modality != "derivatives":
             path+="/ses-"+session
         name+="_ses-"+session
