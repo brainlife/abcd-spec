@@ -1,0 +1,28 @@
+{
+    "dwi_ap": "testdata/ap/dwi.nii.gz",
+    "bvals_ap": "testdata/ap/dwi.bvals",
+    "bvecs_ap": "testdata/ap/dwi.bvecs",
+    "_app": null,
+    "_tid": 14,
+    "_inputs": [
+        {
+            "id": "dwi_ap",
+            "datatype": "58c33c5fe13a50849b25879b",
+            "meta": {
+                "subject": "sub-test004",
+                "session": "ses-1",
+                "PhaseEncodingDirection": "j-",
+                "TotalReadoutTime": 0.0959097
+            },
+            "tags": [],
+            "datatype_tags": [],
+            "subdir": "testdata/ap",
+            "task_id": "simple",
+            "keys": [
+                "dwi_ap",
+                "bvals_ap",
+                "bvecs_ap"
+            ]
+        }
+    ]
+}
